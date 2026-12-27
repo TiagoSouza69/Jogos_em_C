@@ -177,10 +177,14 @@ int ehvazia(MAPA* m, int x, int y) {
 	return m->matriz[x][y] == VAZIO;
 }
 
+int treasure(MAPA* m, int x, int y) {
+	return m->matriz[x][y] == TESOURO;
+}
+
 int podeandar(MAPA* m, int x, int y) {
 	return 
 		ehvalida(m, x, y) && 
-		ehvazia(m, x, y);
+		ehvazia(m, x, y) /*&& treasure(m, x, y)*/;
 }
 
 void andanomapa(MAPA* m, int xorigem, int yorigem,
@@ -188,4 +192,7 @@ void andanomapa(MAPA* m, int xorigem, int yorigem,
 	char personagem = m->matriz[xorigem][yorigem];
 	m->matriz[xdestino][ydestino] = personagem;
 	m->matriz[xorigem][yorigem] = VAZIO;
+	//m->matriz[xorigem][yorigem] = TESOURO;
+	
+	
 }
