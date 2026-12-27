@@ -11,7 +11,7 @@
 #define PAREDE_VERTICAL '|'
 #define PAREDE_HORIZONTAL '-'
 #define FANTASMA '^'
-# define TESOURO '+'
+#define TESOURO '+'
 
 int acabou();
 void move(char direcao);
